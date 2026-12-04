@@ -21,4 +21,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Mochii-Windows-Installer
-          path: release/Mochii-Setup-*.exe
+          path: release/*.exe

@@ -13,6 +13,8 @@ win:
   target:
     - target: nsis
       arch: [x64]
+    - target: portable
+      arch: [x64]
   signExecutable: false
   icon: desktop/icon.ico
   artifactName: Mochii-Setup-${version}.${ext}
@@ -24,3 +26,7 @@ nsis:
   createStartMenuShortcut: true
   runAfterFinish: true
   deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: Mochii.exe
+  requestExecutionLevel: user

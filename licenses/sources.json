@@ -43,5 +43,23 @@
     "file": "licenses/sources/ultraviolet-3.2.10.zip",
     "bytes": 86084,
     "sha256": "965c1714d2e410f5f479196517f835062422e6d2a88ec724e0367181cd6f7be7"
+  },
+  {
+    "name": "epoxy-tls-2.1.20-1",
+    "repository": "MercuryWorkshop/epoxy-tls",
+    "revision": "9cde724aea1a0f5e46b1c962b3d19ca1389af074",
+    "url": "https://codeload.github.com/MercuryWorkshop/epoxy-tls/zip/9cde724aea1a0f5e46b1c962b3d19ca1389af074",
+    "file": "licenses/sources/epoxy-tls-2.1.20-1.zip",
+    "bytes": 441491,
+    "sha256": "ae51046e2c24438e60396e410b936ec386b84500ae9f51a1474776f93a50f462"
+  },
+  {
+    "name": "epoxy-transport-2.1.29",
+    "repository": "MercuryWorkshop/epoxy-transport",
+    "revision": null,
+    "url": null,
+    "file": "licenses/sources/epoxy-transport-2.1.29.zip",
+    "bytes": 22,
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
   }
 ]

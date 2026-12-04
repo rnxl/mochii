@@ -54,7 +54,7 @@ test('static build includes browser assets and pinned bundles without backend fi
     assert.match(await readFile(join(result.directory, 'licenses', license), 'utf8'), /GNU AFFERO GENERAL PUBLIC LICENSE/);
   }
   const sources = JSON.parse(await readFile(join(result.directory, 'licenses/sources.json'), 'utf8'));
-  assert.equal(sources.length, 5);
+  assert.equal(sources.length, 7);
   for (const source of sources) {
     const archive = await readFile(join(result.directory, source.file));
     assert.equal(createHash('sha256').update(archive).digest('hex'), source.sha256);

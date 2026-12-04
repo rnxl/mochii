@@ -2,7 +2,7 @@ THIRD-PARTY SOFTWARE AND SOURCE ACCESS
 
 These third-party components retain their upstream licenses and ownership.
 The Mochii root license does not replace or add restrictions to those licenses.
-All source archives below are unmodified upstream archives, including their
+The legacy source archives below are unmodified upstream archives, including their
 original copyright notices, source comments, build scripts and lockfiles.
 
 BareMux 2.1.9
@@ -76,3 +76,12 @@ a warranty that every upstream artifact is reproducible or a legal opinion.
 
 Checksums, exact source revisions and retrieval URLs: sources.json.
 Human-readable source and license links: index.html.
+
+DESKTOP RELEASE PATCHED DEPENDENCIES
+
+Epoxy Transport 2.1.29 uses Epoxy TLS 2.1.20-1. The old archives above are retained as historical material.
+Transport source: sources/epoxy-transport-2.1.29.zip (source snapshot, upstream revision not supplied in npm metadata).
+The included src/main.ts rebuilt using esbuild 0.25.12 and the pinned TLS package matches the shipped ESM bundle after removing source-location comments and normalizing line endings. The snapshot includes its original source, manifests and build configuration.
+TLS source: sources/epoxy-tls-2.1.20-1.zip, revision 9cde724aea1a0f5e46b1c962b3d19ca1389af074, as reported by the shipped glue code.
+https://github.com/MercuryWorkshop/epoxy-tls/tree/9cde724aea1a0f5e46b1c962b3d19ca1389af074
+The TLS WebAssembly build has not been reproduced byte-for-byte. Both dependencies retain AGPL-3.0-only terms.

@@ -31,6 +31,7 @@ export const staticFiles = Object.freeze([
   'licenses/BARE-MUX-LICENSE.txt', 'licenses/EPOXY-LICENSE.txt',
   'licenses/ULTRAVIOLET-LICENSE.txt', 'licenses/ULTRAVIOLET-DEPENDENCIES.txt',
   'licenses/sources/bare-mux-2.1.9.zip', 'licenses/sources/epoxy-transport-2.1.28.zip',
+  'licenses/sources/epoxy-transport-2.1.29.zip', 'licenses/sources/epoxy-tls-2.1.20-1.zip',
   'licenses/sources/epoxy-tls-2.1.18-1.zip', 'licenses/sources/epoxy-tls-embedded-build-e2d1d4e.zip',
   'licenses/sources/ultraviolet-3.2.10.zip',
 ]);

@@ -50,8 +50,8 @@ retained because they identify the actual authors' work.
 | Component | Version or location | Rights and source |
 | --- | --- | --- |
 | BareMux, Mercury Workshop Inc. | `@mercuryworkshop/bare-mux` 2.1.9; built to `bearmux/` | MIT. Copyright 2024 Mercury Workshop Inc. [Source and license](https://github.com/MercuryWorkshop/bare-mux). The build copies its complete license to `bearmux/LICENSE`. |
-| Epoxy Transport, Mercury Workshop | Local launcher uses `@mercuryworkshop/epoxy-transport` 2.1.29, including `@mercuryworkshop/epoxy-tls` 2.1.20-1. Both declare `AGPL-3.0-only`; see their installed package metadata and [upstream source](https://github.com/MercuryWorkshop/epoxy-transport). The older 2.1.28 source archive retained here does not describe the upgraded runtime. |
-| Epoxy TLS, Mercury Workshop | Transitive `@mercuryworkshop/epoxy-tls` 2.1.18-1; bundled into the transport | `AGPL-3.0-only`; its npm package contains the full license. Release gitHead `b428c01cde0bf9be25469f24ad8b4d2b7c5f6f3b` differs from embedded build revision `e2d1d4e50a97be4a1a242eea6b212cfb77b78426`. Both sources are retained; their only differences are version fields in three manifests. [Source and build instructions](https://github.com/MercuryWorkshop/epoxy-tls). |
+| Epoxy Transport, Mercury Workshop | Local launcher uses `@mercuryworkshop/epoxy-transport` 2.1.29, including `@mercuryworkshop/epoxy-tls` 2.1.20-1. Both declare `AGPL-3.0-only`; see their installed package metadata and [upstream source](https://github.com/MercuryWorkshop/epoxy-transport). The 2.1.29 source snapshot and exact embedded TLS source are included under `licenses/sources/`; see NOTICE.txt for rebuild verification. |
+| Historical Epoxy TLS, Mercury Workshop | Transitive `@mercuryworkshop/epoxy-tls` 2.1.18-1 in the old transport | `AGPL-3.0-only`; its npm package contains the full license. Release gitHead `b428c01cde0bf9be25469f24ad8b4d2b7c5f6f3b` differs from embedded build revision `e2d1d4e50a97be4a1a242eea6b212cfb77b78426`. Both sources are retained; their only differences are version fields in three manifests. [Source and build instructions](https://github.com/MercuryWorkshop/epoxy-tls). |
 | Ultraviolet, Titanium Network and contributors | Version 3.2.10; supplied `ultrav/uv.bundle.js`, `uv.client.js`, `uv.handler.js`, and `uv.sw.js` | [Source revision `92d907579bc61b6290ded490877834698e0c6439`](https://github.com/titaniumnetwork-dev/Ultraviolet/tree/92d907579bc61b6290ded490877834698e0c6439). All four bundles have identical JavaScript ASTs to the official npm 3.2.10 files after ordinary comment removal. The actual release and revision LICENSE files match and contain GNU AGPL v3, despite conflicting npm metadata claiming MIT. The actual license is retained. |
 | ipaddr.js, whitequark | `ipaddr.js` 2.5.0, Node dependency | MIT. Copyright 2011–2017 whitequark. [Source and license](https://github.com/whitequark/ipaddr.js). |
 | ws, Einar Otto Stangvik, Arnout Kazemier, Luigi Pinca and contributors | `ws` 8.22.0, Node dependency | MIT. [Source and license](https://github.com/websockets/ws). The installed package retains the copyright notices and full terms. |
@@ -65,8 +65,8 @@ Upstream links alone do not establish that the exact deployed version can be
 rebuilt.
 
 The publicly served [license and source page](../licenses/index.html) supplies
-full license texts, Ultraviolet's bundled dependency notices, and five original
-source archives. [NOTICE.txt](../licenses/NOTICE.txt) records provenance,
+full license texts, Ultraviolet's bundled dependency notices, and seven source
+archives, including the patched desktop transport snapshot and exact embedded TLS source. [NOTICE.txt](../licenses/NOTICE.txt) records provenance,
 modifications and build instructions; [sources.json](../licenses/sources.json)
 records exact revisions and archive checksums. BareMux's npm metadata does not
 provide a gitHead, so its source is identified by the upstream 2.1.9 version
