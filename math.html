@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mochii</title>
                                                           
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link rel="stylesheet" href="/vendor/inter/latin-400.css">
+  <link rel="stylesheet" href="/vendor/inter/latin-500.css">
+  <link rel="stylesheet" href="/vendor/inter/latin-600.css">
+  <link rel="stylesheet" href="/vendor/inter/latin-700.css">
+  <link rel="stylesheet" href="/vendor/inter/latin-800.css">
+  <link rel="stylesheet" href="/vendor/material-symbols/outlined.css">
                                         
   
                                     
@@ -34,39 +36,48 @@
   <link rel="stylesheet" href="/browser-tools/music-catalog.css">
   <script type="module" src="/browser-tools/tools.js"></script>
   <script type="module" src="/browser-tools/ai-help.js"></script>
+  <link rel="stylesheet" href="/browser-tools/liquid-glass.css">
+  <script type="module" src="/browser-tools/desktop-ui.js"></script>
 </head>
 <body>
+  <div class="desktop-titlebar"><span class="desktop-wordmark">mochii</span><span class="desktop-caption">Your space, on your device</span></div>
   <div class="app-viewport">
                                          
-    <nav class="floating-nav">
+    <header class="home-header"><a class="brand-lockup" href="/" aria-label="Mochii home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23V13a5 5 0 0 1 10 0v10M15 13a5 5 0 0 1 10 0v10"/></svg><span>mochii</span></a><nav class="floating-nav" aria-label="Libraries">
       <button class="nav-icon" title="Games" aria-label="Games" onclick="openGamesPopover()">
-        <span class="material-symbols-outlined">sports_esports</span>
+        <span class="material-symbols-outlined" aria-hidden="true">sports_esports</span><span class="nav-label">Games</span>
       </button>
       <button class="nav-icon" title="Apps & Sites" aria-label="Apps and sites" onclick="openAppsPopover()">
-        <span class="material-symbols-outlined">desktop_windows</span>
+        <span class="material-symbols-outlined" aria-hidden="true">desktop_windows</span><span class="nav-label">Apps</span>
       </button>
       <button class="nav-icon" title="Music" aria-label="Music" onclick="openMusicPopover(this)">
-        <span class="material-symbols-outlined">music_note</span>
+        <span class="material-symbols-outlined" aria-hidden="true">music_note</span><span class="nav-label">Music</span>
       </button>
       <button class="nav-icon" title="Settings" aria-label="Settings" onclick="openSettingsModal()">
-        <span class="material-symbols-outlined">settings</span>
+        <span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="nav-label">Settings</span>
       </button>
-    </nav>
+    </nav><time class="home-date" id="home-date"></time></header>
                               
     <main class="main-container">
       <div class="hero-content">
-        <h1 class="title">mochii</h1>
+        <div class="home-intro"><div class="intro-copy"><p class="home-eyebrow">A space of your own</p><h1 class="title">Where to next?</h1><p class="hero-subtitle">The web, your games, your music.<br>All in a place that feels like yours.</p></div><div class="glass-art" aria-hidden="true"><svg viewBox="0 0 300 260"><defs><linearGradient id="glass-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".28" stop-color="#b2cad1" stop-opacity=".12"/><stop offset=".6" stop-color="#e8f3f0" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient><linearGradient id="glass-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efffff" stop-opacity=".2"/><stop offset=".48" stop-color="#def0ef" stop-opacity=".025"/><stop offset="1" stop-color="#e8fff4" stop-opacity=".16"/></linearGradient><filter id="glass-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#000" flood-opacity=".25"/></filter></defs><g transform="translate(150 130) rotate(-22) translate(-150 -130)" filter="url(#glass-shadow)"><rect x="47" y="58" width="126" height="152" rx="48" fill="url(#glass-body)" stroke="url(#glass-edge)" stroke-width="1.5"/><rect x="123" y="37" width="126" height="152" rx="48" fill="url(#glass-body)" stroke="url(#glass-edge)" stroke-width="1.5"/><path d="M65 110V103Q65 76 92 76" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M142 91V82Q142 55 167 55" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><path d="M229 127Q229 167 191 167" fill="none" stroke="#c8efdd" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/></g></svg></div></div>
         <div class="search-container">
           <input 
             type="text" 
             class="search-input" 
             id="hero-search" 
             aria-label="Search or enter a website"
-            placeholder="Search anything... (Press '/' to focus)" 
+            placeholder="Search the web or enter an address"
             autocomplete="off"
           />
-          <span class="material-symbols-outlined search-icon">search</span>
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span><kbd class="search-key">/</kbd>
         </div>
+        <div class="home-collections" aria-label="Explore your libraries">
+          <button class="collection-card" onclick="openGamesPopover()"><span class="collection-icon material-symbols-outlined" aria-hidden="true">sports_esports</span><span><strong>A little play</strong><small>Explore your games</small></span><span class="collection-arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span></button>
+          <button class="collection-card" onclick="openAppsPopover()"><span class="collection-icon material-symbols-outlined" aria-hidden="true">apps</span><span><strong>Room to create</strong><small>Apps &amp; tools</small></span><span class="collection-arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span></button>
+          <button class="collection-card" onclick="openMusicPopover(this)"><span class="collection-icon material-symbols-outlined" aria-hidden="true">headphones</span><span><strong>Set the mood</strong><small>Find your next track</small></span><span class="collection-arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span></button>
+        </div>
+        <div class="shortcuts-label">Your shortcuts</div>
         <div id="home-shortcuts" class="home-shortcuts" aria-label="Bookmarked sites"></div>
         <button type="button" id="resume-viewer" class="viewer-btn resume-viewer" onclick="resumeViewer()" hidden>Return to page</button>
         <div class="status-badge" id="connection-status" role="status" aria-live="polite">
@@ -148,7 +159,7 @@
         <div class="setting-item" id="proxy-network-setting">
           <div class="setting-info">
             <span class="setting-title">Proxy network</span>
-            <span class="setting-desc" id="network-detail">Checking available servers…</span>
+            <span class="setting-desc" id="network-detail">Checking available serversâ€¦</span>
             <details class="connection-details"><summary>Connection details</summary><p id="connection-diagnostics" class="setting-desc">Open a page or Music to connect. A reachable relay does not guarantee every website will load.</p><button type="button" class="viewer-btn" onclick="copyConnectionDetails()">Copy details</button><span id="connection-copy-status" role="status"></span></details>
             <a id="proxy-auth-link" class="setting-desc" target="_blank" rel="noopener noreferrer" hidden>Sign in to the proxy connection</a>
           </div>
@@ -160,7 +171,7 @@
         <label class="setting-item"><span class="setting-info"><span class="setting-title">Allow downloads</span><span class="setting-desc">Let viewed websites initiate file downloads.</span></span><input type="checkbox" data-privacy="allowDownloads"></label>
         <label class="setting-item"><span class="setting-info"><span class="setting-title">Clear console when closing the browser</span><span class="setting-desc">Removes captured logs and command history from this workspace.</span></span><input type="checkbox" data-privacy="clearConsoleOnClose"></label>
         <label class="setting-item"><span class="setting-info"><span class="setting-title">Show catalog images</span><span class="setting-desc">Load cover images from catalog providers when you open Games or Apps.</span></span><input type="checkbox" data-privacy="showCovers"></label>
-        <label class="setting-item"><span class="setting-info"><span class="setting-title">AI coding help</span><span class="setting-desc">Cloudflare receives only the question and code you choose to send in Tools → Help.</span></span><input type="checkbox" data-privacy="aiEnabled"></label>
+        <label class="setting-item"><span class="setting-info"><span class="setting-title">AI coding help</span><span class="setting-desc">Cloudflare receives only the question and code you choose to send in Tools â†’ Help.</span></span><input type="checkbox" data-privacy="aiEnabled"></label>
         <p class="setting-desc" id="privacy-status" role="status">Preferences stay in this browser. Public proxy operators handle your traffic; these settings do not make browsing anonymous.</p>
       </div>
     </div>
@@ -189,10 +200,10 @@
         <button type="submit" class="bt-icon-button" aria-label="Navigate to address"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
       </form>
     </div>
-    <div id="network-notice" class="network-notice" role="status" hidden><span id="network-notice-text"></span><button type="button" onclick="document.getElementById('browser-reload').click()">Reload page</button><button type="button" aria-label="Dismiss network notice" onclick="this.parentElement.hidden = true">×</button></div>
+    <div id="network-notice" class="network-notice" role="status" hidden><span id="network-notice-text"></span><button type="button" onclick="document.getElementById('browser-reload').click()">Reload page</button><button type="button" aria-label="Dismiss network notice" onclick="this.parentElement.hidden = true">Ã—</button></div>
     <div class="viewer-body">
       <iframe class="viewer-frame" id="viewer-frame" title="Game or app viewer" referrerpolicy="no-referrer" src="about:blank" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
-      <div id="viewer-progress" class="viewer-progress" role="status" hidden><span id="viewer-progress-text"></span><button id="viewer-progress-retry" class="viewer-btn" type="button" onclick="retryViewerNavigation()" hidden>Retry</button><button class="viewer-btn" type="button" aria-label="Dismiss page status" onclick="this.parentElement.hidden = true">×</button></div>
+      <div id="viewer-progress" class="viewer-progress" role="status" hidden><span id="viewer-progress-text"></span><button id="viewer-progress-retry" class="viewer-btn" type="button" onclick="retryViewerNavigation()" hidden>Retry</button><button class="viewer-btn" type="button" aria-label="Dismiss page status" onclick="this.parentElement.hidden = true">Ã—</button></div>
     </div>
       <aside id="browser-tools" class="browser-tools" aria-label="Browser developer tools" hidden>
     <div id="tools-resize" class="bt-resize" role="separator" aria-label="Resize browser tools" aria-orientation="vertical" aria-valuemin="280" aria-valuemax="900" aria-valuenow="420" tabindex="0"><span></span></div>
@@ -225,8 +236,8 @@
       <form id="console-form" class="bt-console-form">
         <span class="bt-prompt" aria-hidden="true">&gt;</span>
         <label class="bt-sr-only" for="console-input">JavaScript expression</label>
-        <textarea id="console-input" class="bt-console-input" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Run JavaScript in this page…"></textarea>
-        <div class="bt-console-submit"><button class="bt-button bt-button-accent" type="submit">Run <span aria-hidden="true">↵</span></button><span class="bt-shortcut">Ctrl + Enter</span></div>
+        <textarea id="console-input" class="bt-console-input" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Run JavaScript in this pageâ€¦"></textarea>
+        <div class="bt-console-submit"><button class="bt-button bt-button-accent" type="submit">Run <span aria-hidden="true">â†µ</span></button><span class="bt-shortcut">Ctrl + Enter</span></div>
       </form>
     </section>
     <section id="tool-inspector" class="bt-panel bt-inspector" role="tabpanel" aria-labelledby="tab-inspector" hidden>
@@ -262,7 +273,7 @@
       <div class="bt-scripts-sidebar"><div class="bt-scripts-sidebar-heading"><span class="bt-pane-label">YOUR SCRIPTS</span><button id="userscript-new" class="bt-button bt-button-quiet" type="button"><span aria-hidden="true">+</span> New</button></div><div id="userscript-list" class="bt-script-list" aria-label="Saved userscripts"></div><p class="bt-sidebar-note">Saved in this browser.<br>Ready whenever you are.</p></div>
       <div class="bt-script-editor">
         <div class="bt-script-fields"><label class="bt-name-field"><span>Script name</span><input id="userscript-name" class="bt-input" type="text" placeholder="My page enhancement" maxlength="100" autocomplete="off"></label><label class="bt-match-field"><span>Run on <span class="bt-field-optional">URL patterns</span></span><input id="userscript-match" class="bt-input bt-code" type="text" placeholder="https://example.com/*" autocomplete="off" spellcheck="false"></label><label class="bt-check bt-auto-run"><input id="userscript-enabled" type="checkbox" disabled title="Stored preference retained; automatic execution is paused.">Auto-run paused</label></div>
-        <div class="bt-editor-chrome"><label for="userscript-code">JavaScript</label><span>Plain JavaScript · no GM APIs</span></div>
+        <div class="bt-editor-chrome"><label for="userscript-code">JavaScript</label><span>Plain JavaScript Â· no GM APIs</span></div>
         <textarea id="userscript-code" class="bt-code-editor" aria-describedby="userscript-help" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="// Make this page your own&#10;console.log('Hello from your userscript!');"></textarea>
         <div class="bt-script-footer"><div class="bt-script-feedback"><p id="userscript-status" class="bt-script-status" role="status" aria-live="polite">Create a script or open one from your library.</p><p id="userscript-help" class="bt-help">Separate URL patterns with commas. Use * as a wildcard. Use Run now to execute your draft; automatic execution is paused on remote pages.</p></div><div class="bt-script-actions"><button id="userscript-delete" class="bt-button bt-button-danger" type="button">Delete</button><button id="userscript-run" class="bt-button" type="button">Run now</button><button id="userscript-save" class="bt-button bt-button-accent" type="button">Save script</button></div></div>
       </div>
@@ -295,13 +306,13 @@
     function networkStatusChanged(state) {
       const name = endpointNames.get(state.activeEndpoint) || 'Proxy';
       const messages = {
-        connected: `${name} connected`, connecting: 'Finding an available server…',
-        degraded: 'Checking proxy connection…', offline: 'Your device is offline',
-        unavailable: state.failureStage === 'transport' ? 'Proxy software could not start — retrying' : 'Proxy servers unavailable — retrying', idle: 'Proxy ready to connect'
+        connected: `${name} connected`, connecting: 'Finding an available serverâ€¦',
+        degraded: 'Checking proxy connectionâ€¦', offline: 'Your device is offline',
+        unavailable: state.failureStage === 'transport' ? 'Proxy software could not start â€” retrying' : 'Proxy servers unavailable â€” retrying', idle: 'Proxy ready to connect'
       };
       updateStatus(messages[state.status] || 'Proxy paused', state.status === 'connected' ? '#22c55e' : '#f59e0b');
       const detail = document.getElementById('network-detail');
-      if (detail) detail.textContent = `${messages[state.status] || 'Paused'} · ${state.configuredCount} configured server${state.configuredCount === 1 ? '' : 's'}`;
+      if (detail) detail.textContent = `${messages[state.status] || 'Paused'} Â· ${state.configuredCount} configured server${state.configuredCount === 1 ? '' : 's'}`;
       const diagnostics = document.getElementById('connection-diagnostics');
       let relay = 'Not selected';
       try { relay = new URL(state.activeEndpoint).hostname; } catch {}
@@ -318,7 +329,7 @@
     function destinationStatusChanged(page) {
       let host;
       try { host = new URL(page.url).hostname; } catch { return; }
-      destinationReport = ` Last page: ${host} · ${page.isError ? 'destination failed' : 'page connected'} at ${new Date().toLocaleTimeString()}.`;
+      destinationReport = ` Last page: ${host} Â· ${page.isError ? 'destination failed' : 'page connected'} at ${new Date().toLocaleTimeString()}.`;
       const diagnostics = document.getElementById('connection-diagnostics');
       if (diagnostics) diagnostics.textContent = connectionReport + destinationReport;
     }
@@ -336,7 +347,7 @@
       if (networkPromise) return networkPromise;
       if (window.MochiiProxyOrigin) return Promise.resolve(true);
       networkErrorMessage = '';
-      updateStatus('Checking browser configuration…', '#f59e0b');
+      updateStatus('Checking browser configurationâ€¦', '#f59e0b');
       networkPromise = (async () => {
         const config = await globalThis.MochiiConfig.fetchConfig();
         if (!Array.isArray(config.wispEndpoints) || !config.wispEndpoints.length || config.wispEndpoints.length > 32) throw new Error('Invalid proxy server configuration.');
@@ -363,7 +374,7 @@
           }
         }
         updateStatus('Browser ready', '#22c55e');
-        document.getElementById('network-detail').textContent = `${config.wispEndpoints.length} configured server${config.wispEndpoints.length === 1 ? '' : 's'} · connects when you open a page`;
+        document.getElementById('network-detail').textContent = `${config.wispEndpoints.length} configured server${config.wispEndpoints.length === 1 ? '' : 's'} Â· connects when you open a page`;
         return true;
       })().catch(error => {
         networkErrorMessage = error.message || 'Browser configuration failed. Try again.';
@@ -662,7 +673,7 @@
       viewer.classList.add('active');
       viewer.inert = false;
       document.getElementById('resume-viewer').hidden = true;
-      showViewerProgress(isProxied ? 'Connecting to the proxy…' : 'Opening page…');
+      showViewerProgress(isProxied ? 'Connecting to the proxyâ€¦' : 'Opening pageâ€¦');
       try {
         if (!url) throw new Error('This catalog entry has no playable URL.');
         const target = new URL(url, window.location.href);

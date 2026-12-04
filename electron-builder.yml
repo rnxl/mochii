@@ -1,0 +1,26 @@
+appId: dev.mochii.desktop
+productName: Mochii
+directories:
+  app: .desktop-build
+  output: release
+asar: true
+npmRebuild: false
+files:
+  - '**/*'
+electronLanguages:
+  - en-US
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  signExecutable: false
+  icon: desktop/icon.ico
+  artifactName: Mochii-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false

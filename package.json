@@ -1,25 +1,39 @@
 {
-  "name": "mochii",
+  "name": "mochii-local",
   "version": "1.0.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "description": "Mochii app with an isolated browser origin and bounded Wisp backend",
+  "description": "Mochii with a local app server and Wisp gateway",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
   },
   "packageManager": "pnpm@11.19.0",
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node scripts/local-start.mjs",
     "build": "node scripts/build-static.mjs",
     "check": "node scripts/check-syntax.mjs",
     "test": "node --test test/*.test.mjs",
-    "preview": "node scripts/serve-static.mjs"
+    "preview": "node scripts/serve-static.mjs",
+    "desktop:stage": "node scripts/build-desktop.mjs",
+    "desktop": "node scripts/build-desktop.mjs && electron .desktop-build",
+    "dist:win": "node scripts/build-desktop.mjs && electron-builder --config electron-builder.yml --win --x64"
   },
   "dependencies": {
+    "@fontsource/inter": "5.2.8",
+    "@fortawesome/fontawesome-free": "6.4.2",
     "@mercuryworkshop/bare-mux": "2.1.9",
-    "@mercuryworkshop/epoxy-transport": "2.1.28",
+    "@mercuryworkshop/epoxy-transport": "2.1.29",
+    "@ruffle-rs/ruffle": "0.6.0",
+    "codemirror": "5.65.13",
     "ipaddr.js": "2.5.0",
+    "jszip": "3.10.1",
+    "material-symbols": "0.36.1",
     "ws": "8.22.0"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.25.12"
   }
 }

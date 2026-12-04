@@ -91,7 +91,7 @@ export function createLocalProxy({ win = window, doc = win.document, createNetwo
         onStatus: state => { try { win.networkStatusChanged?.(state); } catch {} },
         activate: async url => {
           if (!force && await currentTransport()) return;
-          await transport.setTransport('/bearmux/epoxy/index.mjs?v=2.1.28', [{ wisp: url }]);
+          await transport.setTransport('/bearmux/epoxy/index.mjs?v=2.1.29', [{ wisp: url }]);
           activeEndpoint = url;
           try { win.sessionStorage?.setItem('mochii.proxy.active-wisp', url); } catch {}
         },

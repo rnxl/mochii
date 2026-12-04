@@ -1,0 +1,24 @@
+name: Windows desktop installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.19.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mochii-Windows-Installer
+          path: release/Mochii-Setup-*.exe

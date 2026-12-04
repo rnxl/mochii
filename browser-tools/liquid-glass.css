@@ -1,0 +1,83 @@
+/* Mochii liquid glass. Craft process informed by unslop, Damir Sokolovsky (@heydamir), CC BY 4.0. */
+:root { --bg-main:#101519; --bg-card:#1a2227; --bg-card-hover:#263138; --border-color:#ffffff16; --text-main:#f1f5f5; --text-muted:#a5b2b8; --text-dim:#829197; --ease:cubic-bezier(.22,1,.36,1); }
+html,body { background:#101519; }
+.app-viewport { background:radial-gradient(ellipse at 74% 82%,#293c3e80,transparent 53%),linear-gradient(145deg,#1b2328,#101519 56%,#151f22); }
+.app-viewport::after { content:""; pointer-events:none; position:absolute; width:60vw; height:110vh; right:-32vw; top:10vh; border:1px solid #e0eeec0b; border-radius:50%; transform:rotate(-24deg); box-shadow:0 0 0 80px #d6edea02,0 0 0 160px #d6edea02; z-index:0; }
+.desktop-titlebar { display:none; }
+html[data-desktop] .desktop-titlebar { height:44px; display:flex; align-items:center; gap:16px; padding:0 20px; color:#a6b3b8; background:#101519; -webkit-app-region:drag; font-size:11px; }
+.desktop-wordmark { font-size:13px; font-weight:600; color:#eef3f2; }
+.desktop-caption { border-left:1px solid #ffffff16; padding-left:16px; color:#78888f; }
+html[data-desktop] .app-viewport { height:calc(100dvh - 44px); min-height:0; }
+html[data-desktop] .viewer-overlay { top:44px; height:calc(100dvh - 44px); }
+.home-header { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:28px 40px; gap:24px; }
+.brand-lockup { display:flex; gap:10px; align-items:center; color:#eff4f4; text-decoration:none; font-size:22px; font-weight:600; letter-spacing:-.6px; }
+.brand-lockup svg { width:32px; height:32px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.home-date { font-size:12px; color:#a2b0b5; min-width:134px; text-align:right; }
+html[data-mode] .floating-nav,.floating-nav { position:static; transform:none; display:flex; padding:6px; gap:4px; background:linear-gradient(165deg,#ffffff0d,#ffffff03); border:1px solid #ffffff19; border-radius:18px; box-shadow:inset 0 1px 0 #ffffff10,0 8px 24px #00000016; backdrop-filter:blur(24px) saturate(120%); }
+.nav-icon { height:36px; padding:0 14px; border-radius:12px; font-size:12px; color:#abb7bd; gap:8px; }
+.nav-icon .material-symbols-outlined { font-size:18px; }
+html[data-mode] .nav-icon:hover { background:#ffffff0e; border-color:transparent; color:#fff; }
+.main-container { padding:32px 40px 96px; justify-content:center; }
+.hero-content { max-width:760px; text-align:left; position:relative; z-index:1; }
+.home-intro { display:flex; align-items:center; justify-content:space-between; margin-bottom:32px; gap:24px; }
+.home-eyebrow { color:#a7b9bc; font-size:12px; line-height:1.5; margin-bottom:16px; }
+.title { font-size:clamp(36px,4vw,52px); font-weight:500; letter-spacing:-2px; margin-bottom:20px; line-height:1.08; }
+.hero-subtitle { color:#a6b4bb; font-size:14px; line-height:1.8; margin:0; }
+.glass-art { width:260px; flex:0 0 260px; margin-right:8px; }
+.glass-art svg { display:block; width:100%; }
+.search-container { margin-bottom:24px; border-radius:22px; box-shadow:0 16px 48px #0002; }
+html[data-mode] .search-input,.search-input { height:68px; border:1px solid #d3e6e62b; border-radius:22px; padding:0 64px 0 56px; background:linear-gradient(115deg,#ffffff0b,#ffffff03); color:#eff6f5; font-size:15px; backdrop-filter:blur(24px); box-shadow:inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0002; }
+html[data-mode] .search-input:focus { border-color:#d4e6df75; background-color:#ffffff05; outline:0; box-shadow:0 0 0 4px #dceee908; }
+.search-icon { left:22px; right:auto; font-size:22px; color:#b8c7ca; }
+.search-input::placeholder { color:#a6b5bb; }
+.search-key { position:absolute; right:22px; top:23px; width:24px; height:24px; text-align:center; line-height:22px; border:1px solid #ffffff20; border-radius:6px; font:12px/22px Inter,sans-serif; color:#8d9fa6; box-shadow:0 2px 0 #0002; pointer-events:none; }
+.home-collections { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:36px; }
+.collection-card { position:relative; display:flex; align-items:center; gap:12px; padding:20px 16px; border:1px solid #ffffff14; border-radius:18px; background:linear-gradient(145deg,#ffffff07,#ffffff02); color:#e5eded; text-align:left; box-shadow:inset 0 1px 0 #ffffff06; transition:background .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease); }
+.collection-card:hover { background:#ffffff0b; border-color:#ffffff30; transform:translateY(-2px); }
+.collection-icon { width:36px; height:40px; display:grid; place-items:center; font-size:24px; color:#bdcfcc; }
+.collection-card strong { display:block; font-size:13px; line-height:20px; font-weight:500; }
+.collection-card small { display:block; font-size:11px; line-height:20px; color:#8fa2aa; }
+.collection-arrow { margin-left:auto; font-size:16px; color:#8da1a7; }
+.shortcuts-label { font-size:11px; color:#93a4ad; margin-bottom:12px; }
+.home-shortcuts { justify-content:flex-start; gap:8px; min-height:36px; margin-bottom:20px; }
+.home-shortcut,.bookmark-add,.bookmark-item,.bookmark-open { border-radius:10px; }
+.status-badge { padding:0; margin-top:8px; color:#7f959b; font-size:11px; }
+.status-indicator { width:5px; height:5px; }
+.overlay-backdrop { background:#05090d80; backdrop-filter:blur(12px); padding:32px; }
+html[data-mode] .modal-card,html[data-glass="true"] .overlay-backdrop .modal-card { border:1px solid #e1f2f22e; border-radius:24px; background:linear-gradient(140deg,#283439ed,#172127f5); box-shadow:0 32px 100px #0006,inset 0 1px 0 #fff1; backdrop-filter:blur(40px) saturate(120%); }
+.modal-header { min-height:76px; padding:20px 24px; border-color:#ffffff10; }
+.modal-title { font-size:20px; font-weight:500; letter-spacing:-.4px; }
+.controls-row { padding:16px 24px; gap:12px; border-color:#ffffff10; }
+html[data-mode] .modal-search-box,html[data-mode] .modal-sort-select { background:#0e161a80; border:1px solid #ffffff16; border-radius:12px; height:40px; }
+.popover-content { padding:24px; gap:16px; }
+html[data-mode] .game-item { border-radius:16px; background:#ffffff04; border:1px solid #ffffff10; padding:10px; }
+html[data-mode] .game-item:hover { background:#ffffff09; border-color:#ffffff35; }
+.game-cover { border-radius:8px; }
+html[data-mode] .setting-item { background:#ffffff04; border-color:#ffffff0e; border-radius:14px; padding:16px; }
+.close-btn { border-radius:12px; width:36px; height:36px; }
+html[data-mode] .close-btn:hover { background:#fff1; border-color:transparent; }
+.viewer-overlay { background:#10191d; }
+.viewer-header,.browser-toolbar { background:#192329; border-color:#ffffff14; }
+.viewer-btn,.bt-icon-button { border-radius:10px; }
+.viewer-btn { border-color:#ffffff1a; background:#ffffff08; color:#c9d8dc; }
+.browser-toolbar form { border-radius:12px; background:#101a20; border-color:#ffffff18; }
+.viewer-title { font-weight:500; }
+html[data-mode="light"] .app-viewport { background:linear-gradient(125deg,#e8eeed,#d7e1e2); }
+html[data-mode="light"] .brand-lockup,html[data-mode="light"] .title { color:#203038; }
+html[data-mode="light"] .hero-subtitle,html[data-mode="light"] .home-eyebrow,html[data-mode="light"] .home-date { color:#536a73; }
+html[data-mode="light"] .collection-card { color:#263d46; background:#ffffff50; border-color:#ffffffa0; }
+html[data-mode="light"] .collection-card small,html[data-mode="light"] .collection-icon { color:#536e76; }
+html[data-mode="light"] .search-input { color:#263d46; background:#ffffff70; border-color:#a2b9bf; }
+html[data-mode="light"] .floating-nav { background:#ffffff70; }
+@media(max-width:960px) { .home-header { padding:24px; } .home-date { display:none; } .main-container { padding:24px 32px 64px; } .hero-content { max-width:680px; } .glass-art { width:220px; flex-basis:220px; } }
+@media(max-width:600px) { .home-header { padding:20px; gap:12px; } .brand-lockup { font-size:18px; } .brand-lockup svg { width:24px; } .nav-label { display:none; } .nav-icon { padding:0 10px; } .main-container { padding:16px 24px 40px; } .home-intro { gap:0; margin-bottom:24px; } .glass-art { width:128px; flex-basis:128px; margin-right:-12px; } .title { font-size:34px; letter-spacing:-1px; } .hero-subtitle { font-size:12px; } .home-eyebrow { font-size:11px; margin-bottom:12px; } .home-collections { gap:8px; margin-bottom:24px; } .collection-card { padding:14px 12px; display:block; } .collection-icon { display:none; } .collection-arrow { display:none; } .collection-card strong { font-size:11px; } .collection-card small { font-size:10px; } .search-input { font-size:12px; } .overlay-backdrop { padding:12px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+@supports not (backdrop-filter:blur(1px)) { .floating-nav,.search-input,.modal-card { background-color:#202b30!important; } }
+
+.app-viewport { overflow:hidden; }
+.music-dialog { border:1px solid #e1f2f22e; border-radius:24px; background:linear-gradient(140deg,#283439f5,#172127fa); box-shadow:0 32px 100px #0006,inset 0 1px 0 #fff1; backdrop-filter:blur(40px); }
+.music-button,.music-select,.catalog-button { border-radius:10px; }
+.music-header { padding:24px 24px 12px; }
+.music-header h2 { font-weight:500; }
+.music-search input { border-radius:12px; background:#101a2080; }
+@media(max-height:800px) and (min-width:601px) { .home-header { padding:20px 32px; } .main-container { padding:16px 32px 32px; } .home-intro { margin-bottom:20px; } .glass-art { width:190px; flex-basis:190px; } .title { font-size:44px; margin-bottom:16px; } .home-eyebrow { margin-bottom:12px; } .hero-subtitle { line-height:1.6; } .home-collections { margin-bottom:24px; } .collection-card { padding:16px; } .search-container { margin-bottom:20px; } .search-input { height:60px; } .search-key { top:19px; } .home-shortcuts { margin-bottom:12px; } }

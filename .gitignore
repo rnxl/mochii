@@ -12,3 +12,6 @@ playwright-report/
 .shipping/
 dist/
 .wrangler/
+
+.desktop-build/
+release/

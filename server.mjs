@@ -4,19 +4,20 @@ import { createReadStream } from 'node:fs';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { baremuxPath } from '@mercuryworkshop/bare-mux/node';
-import { epoxyPath } from '@mercuryworkshop/epoxy-transport';
 import { loadServerConfig, isAuthorized, isAllowedHost, isAllowedOrigin } from './server-config.mjs';
 import { createWispGateway } from './server-wisp.mjs';
 import { handleMusic } from './workers/music.mjs';
 
-const root = fileURLToPath(new URL('.', import.meta.url));
+const root = process.env.MOCHII_ASSET_ROOT || fileURLToPath(new URL('.', import.meta.url));
+const vendorRoot = process.env.MOCHII_VENDOR_ROOT || path.join(root, 'node_modules');
+const baremuxPath = path.join(vendorRoot, '@mercuryworkshop/bare-mux/dist');
+const epoxyPath = path.join(vendorRoot, '@mercuryworkshop/epoxy-transport/dist');
 const publicFiles = new Set([
   'index.html', 'math.html', 'history.html', 'flyflix.html', 'oops.html', 'style.css', 'sw.js',
 ]);
 const proxyFiles = new Set([
   '/proxy-host.html', '/proxy-bootstrap.html', '/flyflix-provider.html', '/browser-tools/proxy-host.js', '/browser-tools/proxy-bootstrap.js',
-  '/browser-tools/runtime.js', '/browser-tools/proxy-network.js', '/browser-tools/config.js', '/sw.js',
+  '/browser-tools/runtime.js', '/browser-tools/proxy-network.js', '/browser-tools/transport-lock.js', '/browser-tools/config.js', '/sw.js',
 ]);
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -28,6 +29,9 @@ const contentTypes = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
 };
 
 function reply(req, res, status, message, headers = {}) {
@@ -50,7 +54,7 @@ function requestPath(req) {
 }
 
 function assetFor(pathname, proxyMode = false) {
-  const filename = pathname === '/' ? 'index.html' : pathname.slice(1);
+  const filename = pathname === '/' ? 'math.html' : pathname.slice(1);
   if (proxyMode) {
     if (proxyFiles.has(pathname)) return { directory: root, filename };
     if (!['/bearmux/', '/ultrav/'].some(prefix => pathname.startsWith(prefix))) return null;
@@ -58,6 +62,12 @@ function assetFor(pathname, proxyMode = false) {
   if (publicFiles.has(filename)) return { directory: root, filename };
                                                                                          
   for (const [prefix, directory] of [
+    ['/vendor/inter/', path.join(vendorRoot, '@fontsource/inter')],
+    ['/vendor/material-symbols/', path.join(vendorRoot, 'material-symbols')],
+    ['/vendor/fontawesome/', path.join(vendorRoot, '@fortawesome/fontawesome-free')],
+    ['/vendor/codemirror/', path.join(vendorRoot, 'codemirror')],
+    ['/vendor/jszip/', path.join(vendorRoot, 'jszip')],
+    ['/vendor/ruffle/', path.join(vendorRoot, '@ruffle-rs/ruffle')],
     ['/bearmux/epoxy/', epoxyPath],
     ['/bearmux/', baremuxPath],
     ['/ultrav/', path.join(root, 'ultrav')],
@@ -74,12 +84,16 @@ function assetFor(pathname, proxyMode = false) {
 async function serve(req, res, config, proxyMode) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  if (!proxyMode && req.url?.startsWith('/vendor/ruffle/')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  }
   if (proxyMode) {
     res.setHeader('Content-Security-Policy', `frame-ancestors ${config.publicConfig.shellOrigins.join(' ')} ${config.proxyOrigin.origin}`);
     res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
   } else {
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    if (!req.url?.startsWith('/vendor/ruffle/')) res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   }
   if (!isAllowedHost(req, config)) {
     reply(req, res, 421, 'Unrecognized host');

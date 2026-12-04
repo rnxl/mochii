@@ -173,8 +173,8 @@ test('external app code has integrity checks or executes only in an isolated pro
     assert.match(url, /codemirror\/5\.65\.13\//);
   }
   assert.doesNotMatch(aukHtml + vox, /googletagmanager/);
-  assert.match(vox, /ruffle@0\.6\.0\/ruffle\.js" integrity="sha384-/);
-  assert.match(vox, /connect-src https:\/\/unpkg.com\/@ruffle-rs\/ruffle@0\.6\.0\//);
+  assert.match(vox, /\/vendor\/ruffle\/ruffle\.js/);
+  assert.match(vox, /connect-src \$\{location\.origin\}\/vendor\/ruffle\//);
   assert.match(vox, /allowScriptAccess:false/);
   assert.match(flyflix, /id="provider"[^>]+sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-presentation"/);
   assert.doesNotMatch(flyflix + flyflixProvider, /flyflix@|main\.js|srcdoc\s*=/);
